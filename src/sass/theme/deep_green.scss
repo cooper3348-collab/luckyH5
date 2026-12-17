@@ -1,0 +1,59 @@
+.deep_green {
+
+  // 涉及主题色
+  .uni-easyinput {
+    font-size: 24rpx;
+    height: 84rpx;
+
+    .uni-easyinput__content.is-input-border {
+      border-color: var(--theme-n-color-5) !important;
+      background-color: var(--theme-n-color-2) !important;
+      height: inherit !important;
+      border-radius: 16rpx;
+
+      &.is-focused {
+        border-color: var(--theme-focus-color, var(--theme-color)) !important;
+      }
+
+      .uni-easyinput__content-input {
+        height: inherit !important;
+
+        .uni-easyinput__placeholder-class {
+          color: var(--theme-txt-color-2);
+        }
+
+        .uni-input-input {
+          height: inherit !important;
+          color: var(--theme-txt-color-3);
+        }
+      }
+
+      .uni-icons {
+        color: var(--theme-txt-color-2) !important;
+      }
+    }
+  }
+
+  .uni-icons {
+    color: inherit !important;
+  }
+
+  .uni-checkbox-wrapper {
+    --svg-scale: 0.5;
+
+    .uni-checkbox-input {
+      width: 1em;
+      height: 1em;
+      border-color: #e4eaf019;
+      background-color: var(--theme-n-color-1);
+
+      &:has(svg) {
+        background-color: var(--theme-color);
+      }
+
+      svg {
+        transform: translate(-50%, -48%) scale(var(--svg-scale));
+      }
+    }
+  }
+}

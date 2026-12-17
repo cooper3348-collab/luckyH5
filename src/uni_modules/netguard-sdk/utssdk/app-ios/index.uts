@@ -1,0 +1,3 @@
+export function Init(AppId : string) : Number {
+	return Number.from(NetguardShieldBridge.initializeShield(AppId))
+}

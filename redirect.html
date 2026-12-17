@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>正在跳转...</title>
+
+  <script>
+      (function () {
+          // 固定目标地址
+          const target = "https://webh5.lucky999.io/";
+
+          // 当前 URL 的参数
+          const queryString = window.location.search;  // 例如 ?uid=123&token=abc
+
+          // 拼接并跳转
+          window.location.href = target + queryString;
+      })();
+  </script>
+
+  <style>
+      body{
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          font-size:20px;
+      }
+  </style>
+</head>
+
+<body>
+正在跳转...
+</body>
+</html>

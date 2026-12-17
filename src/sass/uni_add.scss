@@ -1,0 +1,156 @@
+@use "./theme/init.scss";
+
+.uni-noticebar {
+  margin-bottom: 0;
+}
+
+.uni-popup__wrapper.bottom {
+  max-width: var(--app-max-width);
+  left: 50%  !important;;
+  transform: translate(-50%, 0) !important
+}
+.uni-popup__wrapper.center {
+  color: #000;
+  border-radius: 30rpx !important;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  max-width: var(--app-max-width);
+
+  background-image: linear-gradient(#fff, #addeff 60%, #fff);
+
+  .uni-popup-dialog {
+    &.my_dialog {
+      background-color: #0000;
+
+      .uni-dialog-title-text {
+        font-size: 36rpx;
+        font-weight: bold;
+        color: #000;
+      }
+
+      .uni-dialog-content-text {
+        font-size: 30rpx;
+        color: #000;
+      }
+    }
+  }
+}
+
+.uni-popup__wrapper.message {
+  z-index: 999;
+  top: 30rpx;
+}
+
+.popup-content {
+  box-sizing: border-box;
+
+  text {
+    font-weight: bold;
+
+    &:first-of-type {
+      font-size: 50rpx;
+    }
+
+    &:last-of-type {
+      margin: 20rpx;
+      line-height: 1.4;
+    }
+  }
+}
+
+.back_but {
+  color: #fff;
+  background-image: linear-gradient(
+    90deg,
+    rgb(105, 223, 255),
+    rgb(69, 69, 254)
+  );
+}
+
+.icccbox {
+  position: relative;
+
+  .file-picker__box-content {
+    border-color: #fff0 !important;
+  }
+
+  .file-picker__box {
+    // opacity: 0;
+
+    width: auto !important;
+    position: initial !important;
+
+    .file-picker__progress,
+    .icon-del-box,
+    .file-image {
+      display: none;
+    }
+  }
+}
+
+.uni-forms.formmake {
+  width: 96vw;
+  margin-left: 2vw;
+  box-sizing: border-box;
+
+  .uni-numbox {
+    width: 100%;
+
+    .uni-numbox__minus {
+      .uni-numbox--text {
+        color: #fff;
+      }
+    }
+  }
+
+  .uni-easyinput__content {
+    border: none;
+    color: #fff;
+    background-color: #44444484 !important;
+
+    .uni-input-placeholder {
+      color: #ddd;
+    }
+  }
+
+  .uni-date-x--border {
+    border: none;
+
+    .uni-date-x {
+      color: #fff;
+      background-color: #44444484 !important;
+    }
+  }
+
+  .uni-forms-item__label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    &::before {
+      box-sizing: border-box;
+      display: inline-block;
+      content: "";
+      margin-left: 10rpx;
+      width: 16rpx;
+      height: 40rpx;
+      margin-right: 20rpx;
+      background-image: linear-gradient(0deg, rgb(0, 143, 253), rgb(1 83 253));
+      border-radius: 20rpx;
+    }
+
+    text {
+      &.is-required {
+        order: 2;
+        color: red;
+      }
+
+      color: #fff;
+    }
+  }
+}
+
+.nut-popup.noback {
+  background-color: transparent !important;
+}

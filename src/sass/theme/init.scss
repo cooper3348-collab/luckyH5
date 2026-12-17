@@ -1,0 +1,312 @@
+@use './theme.scss';
+@use './deep_green.scss';
+@use './light_green.scss';
+
+//不涉及ui组件的主题
+.bgnone {
+  background-image: url(@/static/light_green/icon1.png);
+  background-position: center;
+  background-size: 100% auto;
+}
+.nut-popup {
+  --nut-white: #0000;
+  &.topClose {
+    --nut-popup-close-icon-margin: calc(var(--status-bar-height) + 32rpx);
+  }
+}
+/* ================================
+   NutUI Popover 暗色主题修复（App 模式）
+   适配 nutui-uniapp@1.7.7
+   ================================ */
+
+.nut-popover--light {
+  .nut-popover-content {
+    color: var(--nut-popover-white-background-color, rgb(75, 76, 77)) !important;
+    background: var(--nut-popover-dark-background-color, rgb(255, 255, 255)) !important;
+    position: absolute;
+    z-index: 9999;
+    max-height: initial;
+    overflow: initial !important;
+    font-size: 28rpx;
+    font-weight: normal;
+    border-radius: 10rpx;
+    box-shadow: 0 4rpx 24rpx rgba(50, 50, 51, 0.1215686275);
+    opacity: 1;
+    transition: opacity 0.15s, transform 0.15s;
+    &--bottom,
+    &--bottom-start,
+    &--bottom-end {
+      .nut-popover-arrow {
+        border-bottom-color: var(--nut-popover-dark-background-color, rgb(255, 255, 255));
+      }
+    }
+
+    &--top,
+    &--top-start,
+    &--top-end {
+      .nut-popover-arrow {
+        border-top-color: var(--nut-popover-dark-background-color, rgb(255, 255, 255));
+      }
+    }
+
+    &--left,
+    &--left-start,
+    &--left-end {
+      .nut-popover-arrow {
+        border-left-color: var(--nut-popover-dark-background-color, rgb(255, 255, 255));
+      }
+    }
+
+    &--right,
+    &--right-start,
+    &--right-end {
+      .nut-popover-arrow {
+        border-right-color: var(--nut-popover-dark-background-color, rgb(255, 255, 255));
+      }
+    }
+  }
+}
+
+.nut-popover--dark {
+  .nut-popover-content {
+    color: var(--nut-popover-white-background-color, rgb(255, 255, 255)) !important;
+    background: var(--nut-popover-dark-background-color, rgb(75, 76, 77)) !important;
+    position: absolute;
+    z-index: 9999;
+    max-height: initial;
+    font-size: 28rpx;
+    font-weight: normal;
+    border-radius: 10rpx;
+    box-shadow: 0 4rpx 24rpx #3232331f;
+    opacity: 1;
+    transition: opacity 0.15s, transform 0.15s;
+    &--bottom,
+    &--bottom-start,
+    &--bottom-end {
+      .nut-popover-arrow {
+        border-bottom-color: var(--nut-popover-dark-background-color, rgb(75, 76, 77));
+      }
+    }
+
+    &--top,
+    &--top-start,
+    &--top-end {
+      .nut-popover-arrow {
+        border-top-color: var(--nut-popover-dark-background-color, rgb(75, 76, 77));
+      }
+    }
+
+    &--left,
+    &--left-start,
+    &--left-end {
+      .nut-popover-arrow {
+        border-left-color: var(--nut-popover-dark-background-color, rgb(75, 76, 77));
+      }
+    }
+
+    &--right,
+    &--right-start,
+    &--right-end {
+      .nut-popover-arrow {
+        border-right-color: var(--nut-popover-dark-background-color, rgb(75, 76, 77));
+      }
+    }
+  }
+}
+
+.nut-checkbox {
+  --nut-checkbox-icon-font-size: 32rpx;
+  --nut-icon-width: 32rpx;
+  --nut-icon-height: 32rpx;
+  &__label {
+    --nut-checkbox-label-margin-left: 6rpx;
+  }
+}
+.nut-icon {
+  font-size: 28rpx;
+  --nut-icon-width: 1em;
+  --nut-icon-height: 1em;
+}
+.nut-button {
+  &--default {
+    .nut-button__wrap {
+      font-weight: 500;
+      font-size: var(--txt-size, 24rpx);
+    }
+  }
+}
+
+.nut-sticky {
+  top: var(--umy-offset-top) !important;
+}
+
+.nut-tabs.vertical {
+  .nut-tabs__titles {
+    padding: 0 0 !important;
+  }
+}
+
+.nut-popover {
+  // --nut-popover-white-background-color :#fff;
+}
+
+.uni-select {
+  .uni-select__input-text,
+  .uni-select__selector-item,
+  .uni-select__input-text,
+  .uni-select__input-placeholder {
+    font-size: 24rpx !important;
+  }
+  .uni-select__selector-empty {
+    font-size: 24rpx !important;
+  }
+  .uni-select__selector-item {
+    padding: 10rpx !important;
+    line-height: 40rpx !important;
+  }
+  .uni-icons {
+    font-size: 32rpx !important;
+  }
+}
+
+.uni-easyinput {
+  font-size: 24rpx;
+  .uni-easyinput__content.is-input-border {
+    .uni-easyinput__content-input {
+      .uni-easyinput__placeholder-class {
+        font-size: 24rpx;
+      }
+      .uni-input-input {
+        font-size: 24rpx;
+      }
+    }
+    .uni-icons {
+      font-size: 32rpx !important;
+    }
+  }
+}
+.uni-icons {
+  color: inherit !important;
+}
+.uni-checkbox-input {
+  svg {
+    font-size: 38rpx !important;
+    width: 1em;
+    height: 1em;
+  }
+}
+.uni-checkbox-wrapper {
+  --svg-scale: 0.5;
+  .uni-checkbox-input {
+    width: 1em;
+    height: 1em;
+    border-color: var(--theme-n-color-5);
+    background-color: var(--theme-n-color-2);
+    border-radius: 50rpx;
+    &:has(svg) {
+      background-color: var(--theme-color-2);
+    }
+    svg {
+      transform: translate(-50%, -48%) scale(var(--svg-scale));
+    }
+  }
+}
+
+.no-over {
+  &.nut-tabs.vertical {
+    .nut-tabs__titles.scrollable {
+      overflow: initial !important;
+    }
+  }
+}
+
+.umy-search {
+  margin-top: 4rpx;
+  &.nut-searchbar {
+    --nut-searchbar-input-padding: 0 0 0 26rpx;
+    --nut-searchbar-input-box-shadow: 0 0 2rpx var(--theme-n-color-4);
+    --nut-searchbar-input-background: #fff;
+    --nut-searchbar-input-border-radius: 80rpx;
+    --nut-searchbar-input-height: 60rpx;
+    --nut-searchbar-padding: 0;
+    --nut-searchbar-input-bar-color: var(--theme-n-color-4);
+    .uni-input-input,
+    .uni-input-placeholder {
+      font-size: 24rpx;
+    }
+    .nut-searchbar__search-input .nut-searchbar__input-inner-icon[data-v-2f2d6563] {
+      position: relative;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      align-items: center;
+      font-size: 24rpx;
+      padding: 0 20rpx 0 7rpx;
+    }
+  }
+}
+
+
+.shadowtab-box {
+  &::after {
+    content: '';
+    background: linear-gradient(
+      90deg,
+      rgba(10, 29, 41, 0) 0%,
+      rgba(10, 29, 41, 0.1) 10%,
+      rgb(10, 29, 41) 40%,
+      rgb(10, 29, 41) 60%,
+      rgba(10, 29, 41, 0.1) 90%,
+      rgba(10, 29, 41, 0.04) 100%
+    );
+    opacity: 0.2;
+    height: 4rpx;
+    width: 18rpx;
+    display: block;
+    bottom: 10rpx;
+    left: 50%;
+    position: absolute;
+    animation: 0.76s linear 0s infinite normal none running ping-shadow;
+    transform: translateX(-50%) scale(0.2);
+  }
+}
+.anime {
+  animation: 0.76s ease 0s infinite normal none running ping;
+}
+@keyframes ping-shadow {
+  0% {
+    transform: translateX(-50%) scale(0.2);
+  }
+  50% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: translateY(-3rpx);
+    animation-timing-function: cubic-bezier(0.44, 0.46, 0.62, 1);
+  }
+  50% {
+    transform: translateY(-10rpx);
+    animation-timing-function: cubic-bezier(0.43, 0.43, 0.54, 1);
+  }
+  100% {
+    transform: translateY(-3rpx);
+  }
+}
+
+$langs: (
+  'zh-cn': 'CNY.png',
+  'zh-HK': 'HKD.png',
+  en: 'USD.png',
+  vi: 'VND.png'
+);
+
+@each $key, $url in $langs {
+  .langimg-#{$key} {
+    background-image: url('@/static/home/lang/#{$url}');
+    background-size: 100% 100%;
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+      "^umy-(.*)": "@/components/umy-$1.vue",
+      "^nut-(.*)?-(.*)": "nutui-uniapp/components/$1$2/$1$2.vue",
+      "^u-(.*)": "@/uni_modules/u-$1/components/u-$1/u-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/view/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/view/gameDetails"
+    },
+    {
+      "path": "pages/view/noticeDetails"
+    },
+    {
+      "path": "pages/view/lottery/index"
+    },
+    {
+      "path": "pages/view/lottery"
+    },
+    {
+      "path": "pages/view/activity/details"
+    },
+    {
+      "path": "pages/h5page/index"
+    },
+    {
+      "path": "pages/lottery/index"
+    },
+    {
+      "path": "pages/game/index",
+      "style": {
+        "app-plus": {
+          "bounce": "none",
+          "popGesture": "none",
+          "disableSwipeBack": true
+        }
+      }
+    },
+    {
+      "path": "pages/lottery/history"
+    },
+    {
+      "path": "pages/lottery/oddbet"
+    },
+    {
+      "path": "pages/chat/config"
+    },
+    {
+      "path": "pages/chat/limitConfig"
+    },
+    {
+      "path": "pages/chat/lotteryChatUser"
+    },
+    {
+      "path": "pages/chat/add"
+    },
+    {
+      "path": "pages/chat/createGroup"
+    },
+    {
+      "path": "pages/chat/share"
+    },
+    {
+      "path": "pages/chat/chat",
+      "style": {
+        "app-plus": {
+          "softinputMode": "adjustResize"
+        }
+      }
+    },
+    {
+      "path": "pages/sport/index"
+    },
+    {
+      "path": "pages/sport/selec"
+    },
+    {
+      "path": "pages/sport/detail"
+    },
+    {
+      "path": "pages/me/menu",
+      "style": {}
+    },
+    {
+      "path": "pages/view/dynamic/officialNews"
+    },
+    {
+      "path": "pages/bigStage/bigStateIndex"
+    },
+    {
+      "path": "pages/bigStage/dawutai_xiangqing"
+    },
+    {
+      "path": "pages/me/term/invitationCode"
+    },
+    {
+      "path": "pages/me/term/termMemberList"
+    },
+    {
+      "path": "pages/me/term/termCommission"
+    },
+    {
+      "path": "pages/lottery/lotteryRecordDetail"
+    },
+    {
+      "path": "pages/chat/lotteryChat",
+      "style": {
+        "app-plus": {
+          "softinputMode": "adjustResize"
+        }
+      }
+    },
+    {
+      "path": "pages/chat/lotteryChatHistory"
+    },
+    {
+      "path": "pages/view/dynamic/activity"
+    },
+    {
+      "path": "pages/venture/index",
+      "style": {
+        "app-plus": {
+          "bounce": "none",
+          "popGesture": "none",
+          "disableSwipeBack": true
+        },
+        "h5": {
+          "bounce": "none"
+        }
+      }
+    },
+    {
+      "path": "pages/venture/intro"
+    },
+    {
+      "path": "pages/venture/nothome"
+    },
+    {
+      "path": "pages/venture/notice"
+    },
+    {
+      "path": "pages/venture/agentIntro"
+    },
+    {
+      "path": "pages/venture/agentFee"
+    },
+    {
+      "path": "pages/venture/dreamFund"
+    },
+    {
+      "path": "pages/venture/dreamFund/rule"
+    },
+    {
+      "path": "pages/venture/dreamFund/members"
+    },
+    {
+      "path": "pages/venture/dreamFund/claims"
+    },
+    {
+      "path": "pages/venture/dreamFund/history"
+    },
+    {
+      "path": "pages/venture/bindRecommend"
+    },
+    {
+      "path": "pages/venture/virtualRealName"
+    },
+    {
+      "path": "pages/venture/spread"
+    },
+    {
+      "path": "pages/venture/spreadDetail"
+    },
+    {
+      "path": "pages/chat/lotteryChatConfig"
+    },
+    {
+      "path": "pages/bigStage/homepage"
+    },
+    {
+      "path": "pages/bigStage/dynamic"
+    },
+    {
+      "path": "pages/bigStage/publish"
+    },
+    {
+      "path": "pages/bigStage/msg"
+    },
+    {
+      "path": "pages/bigStage/bgImg"
+    },
+    {
+      "path": "pages/ranking/index",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/ranking/activityRank",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/view/accountVerify",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/view/redPacket/detail",
+      "style": {
+        "navigationBarTitleText": "红包详情"
+      }
+    },
+    {
+      "path": "pages/signIn/index",
+      "style": {
+        "navigationBarTitleText": "签到"
+      }
+    },
+    {
+      "path": "pages/signIn/history",
+      "style": {
+        "navigationBarTitleText": "我的签到"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "block",
+    "navigationBarBackgroundColor": "white"
+  },
+  "preloadRule": {
+    "pages/lottery/oddbet": {
+      "packages": [
+        "_APP_"
+      ],
+      "network": "all"
+    },
+    "pages/chat/chat": {
+      "packages": [
+        "_APP_"
+      ],
+      "network": "all"
+    },
+    "pages/me/menu": {
+      "packages": [
+        "_APP_"
+      ],
+      "network": "all"
+    },
+    "pages/venture/index": {
+      "packages": [
+        "_APP_"
+      ],
+      "network": "all",
+      "disableSwipeBack": true
+    }
+  }
+}

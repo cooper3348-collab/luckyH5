@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Axios Example</title>
+    <script type="text/javascript" src="./webview.js"></script>
+    <script type="text/javascript" src="./uni.webview.1.5.5.js"></script>
+</head>
+
+<body>
+    <script>
+        //创建 worker
+        function createAxiosWorker() {
+            const workerAxios = new Worker('./worker.js');
+            const mapInter = new Map()
+            workerAxios.onmessage = function (e) {
+                const { id, data, error } = JSON.parse(e.data.data);
+                sendWV(id, { typ: 'axiso_worker', data, error })
+            };
+            return {
+                postAxios: (id, config) => {
+                    workerAxios.postMessage({ type: 'axios', id, config })
+                }
+            };
+        }
+        const { postAxios } = createAxiosWorker()
+        //绑定axiso_worker
+        WVMessageBind('axiso_worker', (data) => {
+            const { config, uuid: uid } = data;
+            if (config) {
+                postAxios(uid, config)
+            } else {
+                sendWV(uid, { typ: 'axiso_worker', data: { statusCode: 404, status: 404 }, error: 'not config' })
+            }
+        })
+
+
+        //绑定fun_worker
+        WVMessageBind('fun_worker', async (data) => {
+            const { uuid: uid } = data;
+            try {
+                const funStrData = await new Promise((resolve, reject) => {
+                    plus.storage.getItemAsync(uid, resolve, () => reject('读取js失败'));
+                });
+
+                if (!funStrData?.data) {
+                    return sendWV(uid, { result: undefined, error: '无js字段' });
+                }
+                console.log(funStrData.data);
+
+                const result = await new Function('return ' + funStrData.data)();
+                plus.storage.removeItem(uid);
+
+                const saveId = 'save_' + uid;
+                await new Promise((resolve) => {
+                    plus.storage.setItemAsync(saveId, JSON.stringify(result), resolve);
+                });
+                sendWV(uid, { typ: 'fun_worker', saveId });
+            } catch (err) {
+                sendWV(uid, { result: undefined, error: 'js执行错误' });
+            }
+        });
+
+    </script>
+</body>
+
+</html>

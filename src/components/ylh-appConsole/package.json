@@ -1,0 +1,17 @@
+{
+  "name": "uniogconsole",
+  "version": "1.0.2",
+  "description": "Vconsole的vue组件封装，支持vue3和uniapp",
+  "keywords": [
+    "vconsole",
+    "vue3",
+    "uniapp",
+    "vue-component"
+  ],
+  "main": "LogConsole.vue",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

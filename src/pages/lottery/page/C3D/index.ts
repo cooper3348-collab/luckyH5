@@ -1,0 +1,13 @@
+import C3D_TWOP from '../SSC/SSC_FIVE_TO_ONE.vue';
+import C3D_TWOSUM from './C3D_TWOSUM.vue';
+import C3D_THREESUM from '../SSC/SSC_BS.vue';
+
+export const C3DDom = {
+  C3D_ONEP: C3D_TWOP,
+  C3D_TWOP: C3D_TWOP,
+  C3D_THREEP: C3D_TWOP,
+  C3D_TWOSUM: C3D_TWOSUM,
+  C3D_THREESUM: C3D_THREESUM,
+  C3D_SPAN: C3D_TWOP,
+  C3D_BS: C3D_THREESUM
+};

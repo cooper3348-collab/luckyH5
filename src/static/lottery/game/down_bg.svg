@@ -1,0 +1,25 @@
+<svg width="393" height="224" viewBox="0 0 393 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="eict8p458a" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="393" height="224">
+        <path d="M393 224h-.514c-46.868-30.562-117.269-50-195.986-50-78.717 0-149.118 19.438-195.986 50H0V0h393v224z" fill="#D9D9D9"/>
+    </mask>
+    <g mask="url(#eict8p458a)">
+        <path d="M-1-.752h395v253.648H-1V-.752z" fill="url(#bgcg8nsymb)"/>
+        <path opacity=".3" d="M350 268.248c83.947 0 152-45.425 152-101.459 0-56.034-68.053-101.459-152-101.459S198 110.755 198 166.79c0 56.034 68.053 101.459 152 101.459z" fill="url(#oqc1qwnhtc)"/>
+        <path opacity=".5" d="M50.5 198.829c165.409 0 299.5-89.505 299.5-199.915C350-111.495 215.909-201 50.5-201S-249-111.495-249-1.086c0 110.41 134.091 199.915 299.5 199.915z" fill="url(#crqi4yqb8d)"/>
+    </g>
+    <defs>
+        <radialGradient id="oqc1qwnhtc" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0 101.459 -152 0 350 166.789)">
+            <stop offset=".56" stop-color="#F054AF" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".5"/>
+        </radialGradient>
+        <radialGradient id="crqi4yqb8d" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0 199.914 -299.5 0 50.5 -1.086)">
+            <stop offset=".748" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".5"/>
+        </radialGradient>
+        <linearGradient id="bgcg8nsymb" x1="77" y1="-.752" x2="253.94" y2="282.029" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#99C5FF"/>
+            <stop offset=".426" stop-color="#ADDEF9"/>
+            <stop offset="1" stop-color="#8EBEFF"/>
+        </linearGradient>
+    </defs>
+</svg>

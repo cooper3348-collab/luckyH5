@@ -1,0 +1,318 @@
+@use './funscss.scss' as *;
+
+div,
+view,
+p,
+text,
+span,
+ul,
+ol,
+li,
+i,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+scroll-view,
+iframe,
+b {
+  box-sizing: border-box;
+}
+
+.p-a {
+  position: absolute;
+}
+
+.p-r {
+  position: relative;
+}
+
+.text-c {
+  text-align: center;
+}
+
+.text-r {
+  text-align: right;
+}
+
+.text-l {
+  text-align: left;
+}
+
+.text-n {
+  white-space: nowrap;
+}
+
+.text-n-e {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.h100 {
+  height: 100%;
+}
+
+.wh {
+  width: 100%;
+  height: 100%;
+}
+
+.t0 {
+  top: 0;
+}
+
+.l0 {
+  left: 0;
+}
+
+.r0 {
+  right: 0;
+}
+
+.b0 {
+  bottom: 0;
+}
+
+.p0 {
+  padding: 0 !important;
+}
+
+.m0 {
+  margin: 0 !important;
+}
+
+.cup {
+  cursor: pointer;
+
+  &:hover {
+    color: #409eff;
+  }
+}
+
+.over {
+  overflow: unset;
+}
+
+.pier {
+  pointer-events: none;
+}
+
+.sollY {
+  overflow-y: auto;
+}
+
+.sollX {
+  overflow-x: auto;
+}
+
+@for $i from 2 through 10 {
+  .text-n-#{$i} {
+    @include textCol($i);
+  }
+}
+
+/* #ifndef H5 */
+.height_box {
+  height: calc(var(--vh, 1vh) * 100 - 155rpx);
+}
+
+.height_tabbox {
+  height: calc(var(--vh, 1vh) * 100 - 180rpx);
+}
+
+.height_planbox {
+  height: calc(var(--vh, 1vh) * 100 - 180rpx - 94rpx);
+}
+
+/* #endif */
+
+/* #ifdef H5 */
+.height_box {
+  height: calc(var(--vh, 1vh) * 100 - 100rpx);
+}
+
+.height_tabbox {
+  height: calc(var(--vh, 1vh) * 100 - 110rpx);
+}
+
+.height_planbox {
+  height: calc(var(--vh, 1vh) * 100 - 110rpx - 94rpx);
+}
+
+/* #endif */
+
+.p-a {
+  position: absolute;
+}
+
+.p-r {
+  position: relative;
+}
+
+.p-f {
+  position: fixed;
+}
+
+.p-s {
+  position: sticky;
+}
+
+@for $i from 6 through 64 {
+  .fz-#{$i} {
+    font-size: #{$i * 2rpx};
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.2s ease-in;
+}
+
+.fade-leave-to {
+  opacity: 0;
+  scale: 0.8;
+}
+
+.fade-enter-from {
+  opacity: 0;
+  scale: 0.8;
+}
+
+.fade-enter-to,
+.fade-leave-from {
+  opacity: 1;
+  scale: 1;
+}
+
+@font-face {
+  font-family: DS-Digital_Custom;
+  src: url(data:font/ttf;base64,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) format('truetype');
+}
+
+.TNum {
+  font-family: DS-Digital_Custom;
+}
+
+.nut-tabs.horizontal .nut-sticky__box>.nut-tabs__titles .nut-tabs__titles-item,
+.nut-tabs.horizontal>.nut-tabs__titles .nut-tabs__titles-item {
+  width: auto !important;
+  min-width: auto;
+}
+
+.bsall {
+  box-shadow: 4rpx 4rpx 12rpx 0 rgba(0, 0, 0, 0.1), -2rpx -2rpx 6rpx 0 rgba(0, 0, 0, 0.05);
+}
+
+/* 隐藏所有scroll-view的滚动条 */
+.scrollBOX::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
+}
+
+.scrollBOX {
+  scrollbar-width: none !important;
+  /* Firefox */
+  -ms-overflow-style: none !important;
+  /* IE/Edge */
+}
+
+/* #ifdef APP */
+.umy-theme {
+  .soll-hpx:focus-within {
+    overflow: hidden auto !important;
+    height: calc(100vh - var(--soll-hpx) - var(--status-bar-height));
+    padding-bottom: var(--soll-hpx) !important;
+  }
+}
+
+/* #endif */
+
+/* 表格整体 */
+
+.main_box {
+  p>span[style*='text-wrap-mode'] {
+    white-space: normal !important;
+    /* 允许换行 */
+    word-break: break-word !important;
+    /* 单词内换行 */
+    display: inline-block !important;
+    /* 使 span 元素表现得像块级元素 */
+    max-width: 100% !important;
+    /* 限制最大宽度，防止溢出 */
+  }
+
+  table {
+    margin: 20px auto !important;
+    /* 水平居中 */
+    border-collapse: collapse !important;
+    width: auto !important;
+    height: auto !important;
+    border: 1px solid #000 !important;
+    /* 黑色外框 */
+  }
+
+  /* 表格单元格 */
+  table td,
+  table th {
+    border: 1px solid #000 !important;
+    /* 黑色边框 */
+    text-align: center !important;
+    /* 水平居中 */
+    vertical-align: middle !important;
+    /* 垂直居中 */
+    padding: 8px 12px !important;
+    /* 内边距 */
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* 强制去掉 Excel 内联的宽高、间距 */
+  table[style],
+  td[style],
+  th[style] {
+    width: auto !important;
+    height: auto !important;
+    -webkit-border-horizontal-spacing: 0 !important;
+    -webkit-border-vertical-spacing: 0 !important;
+  }
+}
+
+/* 中文字体已做子集化：myfont.woff2 (3.35 MB) -> myfont-subset.woff2 (508 KB, 省 84.8%)。
+   字符集 = 所有语言包 + src 下源码里出现的字符（该字体本身不含基本拉丁字符，英文数字一直走系统字体）。
+   注意：新增界面文案若引入了子集外的生僻字，会自动回退到系统字体（不会出现豆腐块）。
+   需要扩充字符集时，重新运行 scripts/subset-font.py 再更新下面两处 url。
+   font-display: swap 保证文字先用系统字体渲染，字体到达后再切换，不再阻塞首屏文字。 */
+@font-face {
+  font-family: "SourceHanSans";
+  src: url("@/sass/myfont-subset.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.myfont * {
+  font-family: "SourceHanSans" !important;
+}
+
+@font-face {
+  font-family: "SourceHanSansSC";
+  src: url("@/sass/myfont-subset.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+.sc_font {
+  font-family: "SourceHanSansSC" !important;
+}

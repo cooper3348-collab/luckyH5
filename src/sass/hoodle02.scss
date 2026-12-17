@@ -1,0 +1,171 @@
+$BIG-color: rgb(249, 123, 85);
+$BIG-color-h: rgb(246, 103, 59);
+$SMALL-color: rgb(67, 61, 111);
+$SMALL-color-h: rgb(58, 52, 109);
+$EVEN-color: rgb(187, 213, 70);
+$EVEN-color-h: rgb(189, 221, 44);
+$ODD-color: rgb(67, 133, 245);
+$ODD-color-h: rgb(26, 110, 255);
+$SE: rgb(87 202 254);
+$SE_h: rgb(41, 184, 250);
+$SO: rgb(90 222 109);
+$SO_h: rgb(59, 218, 83);
+$BE: rgb(252 188 5);
+$BE_h: rgb(227, 167, 2);
+$BO: rgb(161 123 229);
+$BO_h: rgb(143, 94, 227);
+
+$GREEN-color: rgb(149 201 63);
+$PURPLE-color: rgb(100 55 191);
+$RED-color: rgb(236 99 86);
+$GREEN-color_h: rgb(125, 177, 42);
+$PURPLE-color_h: rgb(86, 41, 175);
+$RED-color_h: rgb(217, 76, 63);
+
+$Types: (
+  ('TOP_THREE', $ODD-color, $ODD-color_h),
+  ('FIRST', $ODD-color, $ODD-color_h),
+  ('FIRST_SECOND', $EVEN-color, $EVEN-color_h),
+  ('BIG', $BIG-color, $BIG-color_h),
+  ('SMALL', $SMALL-color, $SMALL-color_h),
+  ('EVEN', $EVEN-color, $EVEN-color_h),
+  ('ODD', $ODD-color, $ODD-color_h),
+  ('SE', $SE, $SE_h),
+  ('SO', $SO, $SO_h),
+  ('BE', $BE, $BE_h),
+  ('BO', $BO, $BO_h),
+  ('GREEN', $GREEN-color, $GREEN-color_h),
+  ('PURPLE', $PURPLE-color, $PURPLE-color_h),
+  ('RED', $RED-color, $RED-color_h)
+);
+
+@mixin colors() {
+  @each $k, $k1, $k2 in $Types {
+    &.#{$k} {
+      color: $k1;
+      white-space: nowrap;
+    }
+  }
+}
+
+@mixin backColors() {
+  @each $k in $Types {
+    &.#{$k(0)} {
+      background-color: $k(1);
+      &:hover {
+        background-color: $k(2);
+      }
+    }
+  }
+}
+
+@mixin ClassBack($class, $back, $back-h) {
+  &.#{$class} {
+    &:hover {
+      background-color: $back-h;
+    }
+    background-color: $back;
+    background-image: none;
+  }
+}
+
+@mixin ButtonBack($class, $back, $back-h) {
+  &.#{$class} {
+    &:hover {
+      background-color: $back-h;
+    }
+    background-color: $back;
+    background-image: none;
+  }
+}
+
+@mixin BorderColor($cls, $color, $col) {
+  &.#{$cls} {
+    border: 2rpx $color solid;
+    background-color: transparent;
+    color: $color;
+  }
+}
+
+@mixin backBut() {
+  @include ClassBack('BIG', $BIG-color, $BIG-color-h);
+  @include ClassBack('SMALL', $SMALL-color, $SMALL-color-h);
+  @include ClassBack('EVEN', $EVEN-color, $EVEN-color-h);
+  @include ClassBack('ODD', $ODD-color, $ODD-color-h);
+}
+
+@mixin ButPrimary($class, $back) {
+  &.#{$class} {
+    --van-button-primary-background: #{$back};
+    --van-button-primary-border-color: #{$back};
+  }
+}
+@mixin vanBut {
+  @include ButPrimary('BIG', $BIG-color);
+  @include ButPrimary('SMALL', $SMALL-color);
+  @include ButPrimary('EVEN', $EVEN-color);
+  @include ButPrimary('ODD', $ODD-color);
+  @include ButPrimary('SE', $SE_h);
+  @include ButPrimary('SO', $SO_h);
+  @include ButPrimary('BE', $BE_h);
+  @include ButPrimary('BO', $BO_h);
+}
+
+.odd,
+.even {
+  &.cup {
+    @include backBut();
+  }
+}
+
+.van-button {
+  @include vanBut();
+}
+
+@mixin progress() {
+  &.EVENODD {
+    background-color: $EVEN-color !important;
+    .van-progress__portion {
+      --van-progress-color: #{$ODD-color};
+    }
+  }
+
+  &.BIGSMALL {
+    background-color: $BIG-color !important;
+    .van-progress__portion {
+      --van-progress-color: #{$SMALL-color};
+    }
+  }
+}
+
+.myProgress {
+  @include progress();
+}
+
+.wintxt {
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+}
+.winbg_5,
+.winbg_0 {
+  background-image: linear-gradient(153deg, rgb(100 55 191) 50%, transparent 50%, transparent 100%);
+}
+
+@for $i from 0 through 9 {
+  .winbg_#{$i} {
+    min-height: 30rpx;
+    min-width: 30rpx;
+    display: inline-block;
+    border-radius: 100%;
+    @if $i%2==1 {
+      background-color: rgb(149 201 63);
+    } @else {
+      background-color: rgb(236 99 86);
+    }
+  }
+}
+
+.animeAll {
+  transition: all 100ms;
+}

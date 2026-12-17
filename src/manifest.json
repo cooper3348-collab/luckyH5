@@ -1,0 +1,183 @@
+{
+    "name" : "休闲app",
+    "appid" : "__UNI__E9D2419",
+    "description" : "聚合娱乐，休闲的app等",
+    "versionName" : "1.00.23",
+    "versionCode" : 10022,
+    "transformPx" : false,
+    "vueVersion" : "3",
+    "permissions" : {
+        "indexedDB" : {
+            "description" : "Used for storing and retrieving data."
+        }
+    },
+    "app-plus" : {
+        "screenOrientation" : [ "landscape-primary", "landscape-secondary", "portrait-primary" ],
+        "compatible" : {
+            "ignoreVersion" : true,
+            "runtimeVersion" : "4.26.0",
+            "compilerVersion" : "4.26.0"
+        },
+        "ios" : {
+            "infoPlist" : {
+                "NSPhotoLibraryUsageDescription" : "用于保存图片到相册",
+                "NSPhotoLibraryAddUsageDescription" : "用于保存图片到相册"
+            }
+        },
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "splashscreen" : {
+            "alwaysShowBeforeRender" : true,
+            "waiting" : true,
+            "autoclose" : false
+        },
+        "useragent" : {
+            "value" : "VERYRICH",
+            "concatenate" : true
+        },
+        "modules" : {
+            "Camera" : {},
+            "VideoPlayer" : {}
+        },
+        "distribute" : {
+            "android" : {
+                "UIBackgroundModes" : [ "audio" ],
+                "permissions" : [
+                    "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+                    "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>",
+                    "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>",
+                    "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+                    "<uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>",
+                    "<uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\"/>",
+                    "<uses-permission android:name=\"android.permission.CHANGE_WIFI_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>",
+                    "<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE\"/>",
+                    "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>",
+                    "<uses-feature android:name=\"android.hardware.camera\"/>",
+                    "<uses-feature android:name=\"android.hardware.camera.autofocus\"/>"
+                ],
+                "minSdkVersion" : 21,
+                "abiFilters" : [ "armeabi-v7a", "arm64-v8a", "x86" ],
+                "manifest" : {
+                    "application" : {
+                        "android:windowSoftInputMode" : "adjustPan" /*页面整体平移，不改变布局大小，直接抬起整个页面*/
+                    }
+                }
+            },
+            "ios" : {
+                "dSYMs" : false,
+                "UIBackgroundModes" : [ "audio" ],
+                "NSAppTransportSecurity" : {
+                    "NSAllowsArbitraryLoads" : true
+                },
+                "idfa" : false,
+                "privacyDescription" : {
+                    "NSPhotoLibraryUsageDescription" : "用于保存截图到相册",
+                    "NSPhotoLibraryAddUsageDescription" : "用于保存截图到相册"
+                }
+            },
+            "splashscreen" : {
+                "androidStyle" : "common",
+                "useOriginalMsgbox" : true
+            },
+            "icons" : {
+                "android" : {
+                    "xxxhdpi" : "unpackage/res/icons/192x192.png",
+                    "xxhdpi" : "unpackage/res/icons/144x144.png",
+                    "xhdpi" : "unpackage/res/icons/96x96.png",
+                    "hdpi" : "unpackage/res/icons/72x72.png"
+                },
+                "ios" : {
+                    "appstore" : "unpackage/res/icons/1024x1024.png",
+                    "ipad" : {
+                        "app" : "unpackage/res/icons/76x76.png",
+                        "app@2x" : "unpackage/res/icons/152x152.png",
+                        "notification" : "unpackage/res/icons/20x20.png",
+                        "notification@2x" : "unpackage/res/icons/40x40.png",
+                        "proapp@2x" : "unpackage/res/icons/167x167.png",
+                        "settings" : "unpackage/res/icons/29x29.png",
+                        "settings@2x" : "unpackage/res/icons/58x58.png",
+                        "spotlight" : "unpackage/res/icons/40x40.png",
+                        "spotlight@2x" : "unpackage/res/icons/80x80.png"
+                    },
+                    "iphone" : {
+                        "app@2x" : "unpackage/res/icons/120x120.png",
+                        "app@3x" : "unpackage/res/icons/180x180.png",
+                        "notification@2x" : "unpackage/res/icons/40x40.png",
+                        "notification@3x" : "unpackage/res/icons/60x60.png",
+                        "settings@2x" : "unpackage/res/icons/58x58.png",
+                        "settings@3x" : "unpackage/res/icons/87x87.png",
+                        "spotlight@2x" : "unpackage/res/icons/80x80.png",
+                        "spotlight@3x" : "unpackage/res/icons/120x120.png"
+                    }
+                }
+            }
+        },
+        "sdkConfigs" : {
+            "speech" : {
+                "baidu" : {
+                    "appid" : "33850872",
+                    "apikey" : "M2htteXdV1Q0OIAD0kkLAtPY",
+                    "secretkey" : "QiZSZCev5LM1gPeQNLD6WNnx5NLjvgXo"
+                }
+            },
+            "oauth" : {
+                "weixin" : {
+                    "appid" : "wxf423bd169781606a",
+                    "UniversalLinks" : ""
+                }
+            },
+            "payment" : {
+                "appleiap" : {},
+                "google" : {},
+                "alipay" : {
+                    "__platform__" : [ "android" ]
+                }
+            },
+            "share" : {
+                "weixin" : {
+                    "appid" : "wxf423bd169781606a",
+                    "UniversalLinks" : ""
+                }
+            }
+        },
+        "nativePlugins" : {}
+    },
+    "mp-weixin" : {
+        "appid" : "",
+        "cloudfunctionRoot" : "cloudfunctions/",
+        "setting" : {
+            "urlCheck" : false
+        },
+        "usingComponents" : true
+    },
+    "mp-alipay" : {
+        "usingComponents" : true
+    },
+    "mp-baidu" : {
+        "usingComponents" : true
+    },
+    "mp-toutiao" : {
+        "usingComponents" : true
+    },
+    "h5" : {
+        "unipush" : {
+            "enable" : false
+        },
+        "devServer" : {
+            "https" : false
+        }
+    },
+    "uniStatistics" : {
+        "enable" : false
+    },
+    "locale" : "auto",
+    "fallbackLocale" : "zh-Hans"
+} /* SDK配置 */
+
+/* ios打包配置 */
+

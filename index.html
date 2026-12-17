@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="cache-control" content="max-age=3600" />
+    <meta name="referrer" content="always" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="expires" content="<?php echo gmdate('D, d M Y H:i:s', time() + 3600) . ' GMT'; ?>" />
+    <meta name="format-detection" content="telephone=no,email=no,address=no,url=no">
+    <script>
+        var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') || CSS.supports('top: constant(a)'));
+        document.write(
+            '<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' +
+            (coverSupport ? ', viewport-fit=cover' : '') +
+            '" />'
+        );
+    </script>
+    <title></title>
+    <!-- 已移除 vconsole 的 CDN 脚本：它在 <head> 里同步加载会阻塞 HTML 解析与首次绘制，
+         且调用处（本文件底部 new VConsole()）早已注释掉。调试需要时用 eruda 或本地引入。 -->
+    <script>
+
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        function isMobileViewport() {
+            return window.matchMedia('(max-width: 767px)').matches;
+        }
+
+        function reloadloading() {
+            if (window.parent !== window) return; // iframe 内不重定向
+
+            // 使用媒体查询判断
+            if (location.protocol.includes("http")) {
+                if (this.isMobileDevice() || this.isMobileViewport()) {
+                    //手机或平板
+                    if (window.location.href != window.location.origin + '/' + window.location.hash) {
+                        window.location.href = window.location.origin + '/' + window.location.hash;
+                    }
+                } else {
+                    //PC端
+                    window.location.href = window.location.origin + '/pc/' + window.location.hash;
+                }
+            }
+        }
+
+        const isVhFrozenPage = () => location.hash.indexOf('#/pages/venture/') === 0 || location.hash.indexOf('#/pages/me/menu') === 0;
+
+        const setVH = () => {
+            if (isVhFrozenPage()) return; // 合营、me/menu 页面不更新 --vh
+            // visualViewport 才是 iOS 键盘收起后真实可视高度的准确来源，innerHeight 作为降级兜底
+            const h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+            console.log(window.visualViewport, window.innerHeight)
+            document.documentElement.style.setProperty('--vh', `${h * 0.01}px`);
+        };
+        let vhTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(vhTimeout);
+            vhTimeout = setTimeout(() => {
+                setVH();
+                reloadloading();
+            }, 500); // 延迟 100~300ms 取决于实际表现
+        });
+        // iOS 键盘弹起/收起很多时候只触发 visualViewport 的 resize，不触发 window 的 resize
+        if (window.visualViewport) {
+            let vvTimeout;
+            window.visualViewport.addEventListener('resize', () => {
+                clearTimeout(vvTimeout);
+                vvTimeout = setTimeout(setVH, 500);
+            });
+        }
+        // 兜底：输入框失焦后（键盘收起动画结束）强制重算视口并把可能卡住的可视视口滚回原位
+        document.addEventListener('focusout', () => {
+            setTimeout(() => {
+                setVH();
+                window.scrollTo(0, 0);
+            }, 150);
+        }, true);
+        window.addEventListener('load', () => {
+            reloadloading();
+            setVH();
+        });
+    </script>
+    <!--preload-links-->
+    <!--app-context-->
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overscroll-behavior: none;
+            /* 关键代码 */
+            overflow: hidden;
+            touch-action: none;
+            height: 100%;
+        }
+
+        #appShell {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 开屏动画（仅首页冷启动显示），由下方脚本控制，src/utils/splash.ts 负责与 Vue 侧对接 -->
+    <style>
+        #__splash__ {
+            position: fixed;
+            display: none;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            background: #fff;
+            opacity: 1;
+            transition: opacity 0.3s ease-out;
+        }
+
+        #__splash__ .sp-box {
+            position: absolute;
+            top: 0;
+            overflow: hidden;
+            background: #fbefdf;
+        }
+
+        #__splash__ .sp-stage {
+            position: absolute;
+        }
+
+        #__splash__ img {
+            position: absolute;
+            display: block;
+            -webkit-user-drag: none;
+            user-select: none;
+            pointer-events: none;
+        }
+    </style>
+    <div id="__splash__">
+        <div class="sp-box">
+            <div class="sp-stage">
+                <img class="sp-bg" style="left:0;top:0;width:100%;height:100%;" alt="">
+                <img class="sp-gif" alt="">
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var el = document.getElementById('__splash__');
+            var h = window.location.hash;
+            var isHome = !h || h === '#/' || h === '#/pages/view/index' || h.indexOf('#/pages/view/index?') === 0 || h.indexOf('#/?') === 0 || h.indexOf('#/rect/') === 0;
+            if (!isHome) {
+                el.parentNode.removeChild(el);
+                return;
+            }
+
+            var DW = 750, DH = 1630;
+            var GIF = { w: 785, h: 158, left: -17.5, top: 594 };
+            var ANIM_MS = 2200, MAX_MS = 5000, FADE_MS = 300;
+            var box = el.querySelector('.sp-box');
+            var stage = el.querySelector('.sp-stage');
+            var gif = el.querySelector('.sp-gif');
+            var animDone = false, ready = false, leaving = false, started = false;
+
+            // 后台配置的开屏图由 splashConfig.ts 写入，没有就用内置默认
+            var cfg = {};
+            try { cfg = JSON.parse(localStorage.getItem('__splash_cfg__') || '{}') || {}; } catch (e) { cfg = {}; }
+
+            if (JSON.stringify(cfg) == '{}' || (cfg.bgUrl == '' || cfg.gifUrl == '')) {
+                console.log(cfg)
+                el.parentNode.removeChild(el);
+                return;
+            }
+            console.log(cfg)
+            el.style.display = 'unset'
+            var bgImg = el.querySelector('.sp-bg');
+            var customFill = 'left:0;top:0;width:100%;height:100%;object-fit:cover;';
+            if (cfg.bgUrl) {
+                box.insertBefore(bgImg, stage);
+                bgImg.style.cssText = customFill;
+                bgImg.src = cfg.bgUrl;
+            } else {
+                bgImg.src = '/static/splash/bg.png';
+            }
+            var customGif = null;
+            var LOGO_CENTER_Y = GIF.top + GIF.h / 2;
+            var curCw = 0, curVh = 0, curS = 1;
+            if (cfg.gifUrl) {
+                customGif = document.createElement('img');
+                customGif.style.cssText = customFill + 'visibility:hidden;';
+                box.appendChild(customGif);
+                gif.style.display = 'none';
+                ANIM_MS = cfg.gifMs > 0 ? Math.min(6000, Math.max(1500, cfg.gifMs)) : 3000;
+                MAX_MS = ANIM_MS + 3000;
+            }
+            // 后台动图按自身尺寸适配（规则与 splash.ts 的 calcCustomGifLayout 一致）：高宽比>1.2 全屏，否则按 logo 条图居中
+            function placeCustomGif() {
+                if (!customGif || !customGif.naturalWidth) return;
+                var nw = customGif.naturalWidth, nh = customGif.naturalHeight;
+                if (nh / nw > 1.2) {
+                    customGif.style.cssText = customFill;
+                    return;
+                }
+                var w = nw * curS, h = nh * curS;
+                var stageTop = (curVh - DH * curS) / 2;
+                customGif.style.cssText = 'left:' + (curCw - w) / 2 + 'px;top:' + (stageTop + LOGO_CENTER_Y * curS - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px;';
+            }
+
+            function layout() {
+                var vw = window.innerWidth;
+                var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+                var cw = vw;
+                var home = document.getElementById('__home_container__');
+                var hw = home ? home.getBoundingClientRect().width : 0;
+                // 宽屏时与首页容器同宽并居中
+                if (hw > 0 && hw < vw) cw = hw;
+                var s = Math.max(cw / DW, vh / DH);
+                box.style.width = cw + 'px';
+                box.style.height = vh + 'px';
+                box.style.left = (vw - cw) / 2 + 'px';
+                stage.style.width = DW * s + 'px';
+                stage.style.height = DH * s + 'px';
+                stage.style.left = (cw - DW * s) / 2 + 'px';
+                stage.style.top = (vh - DH * s) / 2 + 'px';
+                gif.style.left = GIF.left * s + 'px';
+                gif.style.top = GIF.top * s + 'px';
+                gif.style.width = GIF.w * s + 'px';
+                gif.style.height = GIF.h * s + 'px';
+                curCw = cw; curVh = vh; curS = s;
+                placeCustomGif();
+            }
+            layout();
+            window.addEventListener('resize', layout);
+            // 首页容器样式（dev 下由 JS 注入）就绪后宽度才准确
+            document.addEventListener('DOMContentLoaded', layout);
+            window.addEventListener('load', layout);
+
+            function finish() {
+                window.removeEventListener('resize', layout);
+                window.removeEventListener('load', layout);
+                if (el.parentNode) el.parentNode.removeChild(el);
+                S.active = false;
+                if (S.onEnd) S.onEnd();
+            }
+            function leave() {
+                if (leaving) return;
+                leaving = true;
+                el.style.opacity = '0';
+                el.style.pointerEvents = 'none';
+                setTimeout(finish, FADE_MS);
+            }
+            function tryLeave() {
+                if (animDone && ready) leave();
+            }
+            // 动图加载完才开始计时，保证从第一帧完整播放
+            function start() {
+                if (started) return;
+                started = true;
+                setTimeout(function () {
+                    animDone = true;
+                    tryLeave();
+                }, ANIM_MS);
+            }
+            if (customGif) {
+                customGif.onload = function () {
+                    placeCustomGif();
+                    start();
+                };
+                customGif.src = cfg.gifUrl;
+            } else {
+                gif.onload = start;
+                // ?v= 用于绕开浏览器缓存的旧版循环 GIF
+                gif.src = '/static/splash/kaiping_00.gif?v=2';
+            }
+            setTimeout(start, 1500);
+            setTimeout(leave, MAX_MS);
+
+            var S = window.__splash = {
+                active: true,
+                onEnd: null,
+                homeReady: function () {
+                    ready = true;
+                    tryLeave();
+                }
+            };
+        })();
+    </script>
+    <!-- 首页持久化容器（z-index:1），由第二个 Vue 实例挂载，永不销毁 -->
+    <div id="__home_container__"
+        style="position: fixed; left:var(--app-offset);width:100%;height:100%;z-index:1;background:#fff;"></div>
+    <div id="__app_shell__" class="appShell">
+        <div id="app"><!--app-html--></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+        // new VConsole();
+    </script>
+    <script>
+        (function () {
+            var shell = document.getElementById('__app_shell__');
+
+            // hash 变化控制覆盖层显隐（首页时隐藏 shell，透出持久化首页组件）
+            function isHomePage() {
+                var h = window.location.hash;
+                console.log(h, "11111123123123123");
+                return !h || h === '#/' || h === '#/pages/view/index' || h.startsWith('#/pages/view/index?') || h.startsWith('#/?') || h.startsWith('#/rect/');
+            }
+
+            // 初始化：首页时默认隐藏 shell
+            if (isHomePage()) {
+                shell.style.height = '0';
+            }
+
+            // hash 变化时立即触发动画（shell 内容还是旧页面，不会空白）
+            window.addEventListener('hashchange', function () {
+                if (isHomePage()) {
+                    shell.classList.add('shell-exit');
+                    setTimeout(function () {
+                        shell.style.height = '0';
+                        shell.classList.remove('shell-exit');
+                    }, 350);
+                } else {
+                    shell.style.height = '';
+                }
+            });
+
+            // 进入子页面时恢复 shell（由 Vue 路由 message 触发）
+            window.addEventListener('message', function (e) {
+                if (isHomePage()) {
+                    shell.classList.add('shell-exit');
+                    setTimeout(function () {
+                        shell.style.height = '0';
+                        shell.classList.remove('shell-exit');
+                    }, 350);
+                } else {
+                    shell.style.height = '';
+                }
+            });
+
+
+        })();
+    </script>
+    <style>
+        .appShell {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            background: #fff;
+        }
+
+        @keyframes shellSlideUp {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        .shell-exit {
+            animation: shellSlideUp 0.35s ease-in-out forwards;
+            pointer-events: none;
+        }
+    </style>
+</body>
+
+</html>

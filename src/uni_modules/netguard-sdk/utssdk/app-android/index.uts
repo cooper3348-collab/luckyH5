@@ -1,0 +1,5 @@
+import Shield from "net.kaka888.netguard.Shield";
+
+export function Init(AppId : string) : Number {
+	return Number.from(Shield.Init(null, AppId));
+}

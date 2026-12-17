@@ -1,0 +1,71 @@
+.f-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.f-rowr {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.f-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.f-colr {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.f-cc {
+    align-items: center;
+    justify-content: center;
+}
+
+.f-a-c {
+    align-items: center;
+}
+
+.f-a-s {
+    align-items: flex-start;
+}
+
+.f-a-e {
+    align-items: flex-end;
+}
+
+.f-j-c {
+    justify-content: center;
+}
+
+.f-j-s {
+    justify-content: flex-start;
+}
+
+.f-j-e {
+    justify-content: flex-end;
+}
+
+.j-s-e {
+    justify-content: space-between;
+}
+
+.j-auto {
+    justify-content: space-evenly;
+}
+.f-j-a{
+	display: flex;
+	justify-content: space-around;
+}
+.f-g {
+    flex-grow: 1;
+}
+
+.f-w {
+    flex-wrap: wrap;
+}
+
+.f-s {
+    flex-shrink: 0;
+}

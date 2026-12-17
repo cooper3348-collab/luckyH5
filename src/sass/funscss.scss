@@ -1,0 +1,13 @@
+//多行省略
+@mixin textCol($num: 3) {
+  display: -webkit-box !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $num;
+}
+
+.word-break {
+  word-break: break-all;
+}

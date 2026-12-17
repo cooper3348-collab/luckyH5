@@ -1,0 +1,247 @@
+// ============================================================
+// 语义化字号 Token —— Zeplin 设计稿改版专用
+// ------------------------------------------------------------
+// 背景：旧写法是裸数字工具类 fz-N（src/sass/init.scss，N*2rpx），
+// 同一个数字可能被多处不相关的地方复用，改版只能一页一页找。
+// 这里按“视觉角色”重新命名，改版时只需要改这一个文件里的数值。
+//
+// 命名规则：.text-{语义角色}
+// 数值来源：~/Desktop/Zeplin_全部文字图层_字号规范.csv（Zeplin改版导出）
+// 换算规则：CSV font_size 与 rpx 直接 1:1，不做倍数换算
+//   （已用锚点校准，见 /Users/mac/.claude/plans/import-json-py-zeplin-csv-purring-harp.md）
+//
+// 字重（font_weight）不在本次 token 化范围内，维持项目现有的
+// font-[NNN] Tailwind 任意值写法不变。
+// ============================================================
+
+// ---------- 首页 / 底部导航 / 登录 ----------
+
+// 底部导航栏标签：大厅/优惠/发现/客服/我的
+// 覆盖：src/pages/view/navs/nav.vue、electric.vue
+.text-nav-label {
+  font-size: 22rpx;
+}
+
+// 首页游戏卡片"进入游戏"按钮 —— H5 卡片尺寸
+// 覆盖：src/pages/view/home/home01/component/page-theme/electric-index.vue
+.text-home-game-cta-sm {
+  font-size: 22rpx;
+}
+
+// 首页游戏卡片"进入游戏"按钮 —— APP 大卡片尺寸
+// 覆盖：src/pages/view/home/home01/component/page-theme/electric-index1.vue（仅 APP 端编译）
+.text-home-game-cta-lg {
+  font-size: 26rpx;
+}
+
+// 首页游戏卡片名称，如"PG电子"
+// 覆盖：electric-index.vue、electric-index1.vue
+.text-home-game-name {
+  font-size: 24rpx;
+}
+
+// 首页游戏卡片副标题，如"- PG SLOT -"
+// 覆盖：electric-index.vue、electric-index1.vue
+.text-home-game-sub {
+  font-size: 14rpx;
+}
+
+// 登录弹窗次要操作行："先去逛逛" / "注册账号"
+// 覆盖：src/pages/view/sign/electricPop.vue（注意与"自动登录"那行的 .goto_reg_row 拆开）
+.text-login-secondary-action {
+  font-size: 28rpx;
+}
+
+// ---------- 优惠 / 发现 ----------
+
+// 优惠页顶部分类 tab："全部优惠/限时活动/新人首存/日常活动"
+// 覆盖：src/pages/view/activity/index.vue
+.text-discount-category-tab {
+  font-size: 26rpx;
+}
+
+// 发现页功能入口文字：官方动态/大舞台/公告中心/排行榜/红包活动等
+// 覆盖：src/pages/view/dynamic/index.vue
+.text-discover-entry {
+  font-size: 30rpx;
+}
+
+// ---------- 帮助中心 ----------
+
+// 帮助中心二级页卡片标题（内容为接口动态数据，字号角色已确认，具体文案需与设计确认）
+// 注意：实际是直接写在 src/pages/me/lotteryRule/lotteryRule.vue 的 .cardItem .title
+// scoped 规则里（font-size: 28rpx），未使用这个 class，这里仅作为数值来源记录，
+// 以后如果规范值再变，需要同时改这里和 lotteryRule.vue 里的 .title 规则。
+.text-rule-title {
+  font-size: 28rpx;
+}
+
+// ---------- 我的 / VIP ----------
+
+// 页面二级标题：我的(tab)大标题、个人资料/设备锁/设备信息/设置/安全设置/VIP 二级页标题
+// 覆盖：src/pages/view/me/electric.vue、src/pages/view/heads/electric.vue（公共标题组件）
+.text-me-page-title {
+  font-size: 36rpx;
+}
+
+// VIP详情页 nut-table 表格单元格（等级名/福利金额/返水比例）
+// 注意：nut-table 的 stylecolumn 是内联样式字符串 prop，无法用 class，
+// 实际写在 src/pages/me/vipDetail.vue 三处 stylecolumn: 'font-size:24rpx;'
+// 里，这里仅作为数值来源记录，改动时需要同时改这里和那三处。
+.text-vip-table-cell {
+  font-size: 24rpx;
+}
+
+// VIP详情页福利卡（晋级礼金/生日礼金等）金额与标签
+// 覆盖：src/pages/me/vipDetail.vue
+.text-vip-welfare-item {
+  font-size: 26rpx;
+}
+
+// VIP 主页权益模块数值（如"5次"/"100000.00元"）
+// 覆盖：src/pages/me/vip/electric.vue
+.text-vip-benefit-amount {
+  font-size: 26rpx;
+}
+
+// VIP 主页权益模块标签（如"日提款次数"）
+// 覆盖：src/pages/me/vip/electric.vue
+.text-vip-benefit-label {
+  font-size: 24rpx;
+}
+
+// VIP 主页"立即领取"按钮
+// 覆盖：src/pages/me/vip/electric.vue
+.text-vip-claim-btn {
+  font-size: 26rpx;
+}
+
+// VIP 主页等级徽章文字（"VIP0" 名称 + 等级数字）
+// 覆盖：src/pages/me/vip/electric.vue
+.text-vip-badge {
+  font-size: 50rpx;
+}
+
+// ---------- 充值 ----------
+
+// 充值渠道账户名（支付宝转卡/大额UID等动态账户名）
+// 覆盖：src/pages/me/replenish/electric.vue、replenish.vue
+.text-recharge-account-name {
+  font-size: 26rpx;
+}
+
+// 充值表单小节标签（收款账户/充值金额:）
+// 覆盖：src/pages/me/replenish/electric.vue
+.text-recharge-section-label {
+  font-size: 24rpx;
+}
+
+// 线下转账表单字段标签（订单编号/钱包协议/收款地址等）
+// 覆盖：src/pages/me/replenish/replenishOffline.vue
+.text-offline-field-label {
+  font-size: 28rpx;
+}
+
+// 线下转账底部操作按钮（取消订单/我已转账）
+// 覆盖：src/pages/me/replenish/replenishOffline.vue
+.text-offline-action-btn {
+  font-size: 30rpx;
+}
+
+// 线下转账须知标题
+// 覆盖：src/pages/me/replenish/replenishOffline.vue
+.text-offline-disclaimer-title {
+  font-size: 24rpx;
+}
+
+// 线下转账须知正文
+// 覆盖：src/pages/me/replenish/replenishOffline.vue
+.text-offline-disclaimer-body {
+  font-size: 24rpx;
+}
+
+// ---------- 提现 ----------
+
+// 提现快捷金额按钮
+// 覆盖：src/pages/me/withdraw/electric.vue
+.text-withdraw-quick-amount {
+  font-size: 30rpx;
+}
+
+// 提现账户列表"添加"文案
+// 覆盖：src/pages/me/withdraw/childe/BankCardList.vue、VirtualCoinAddress.vue、DigitalWalletList.vue
+.text-add-label {
+  font-size: 24rpx;
+}
+
+// 添加提现账户表单里的"遇到问题？联系人工客服解决"
+// 覆盖：src/pages/me/withAddress/childe/BankCardAdd.vue、DigitalWalletAdd.vue、VirtualCoinAddressAdd.vue
+.text-help-link {
+  font-size: 28rpx;
+}
+
+// ---------- 我的钱包 ----------
+
+// 钱包汇总卡片次级标签（账户总资产（元）/主账户余额）
+// 覆盖：src/pages/me/wallet/electric.vue
+.text-wallet-card-label {
+  font-size: 26rpx;
+}
+
+// 其他游戏钱包列表项元信息（平台名称 / 余额，共用同一父级）
+// 覆盖：src/pages/me/otherGame/electric.vue
+.text-othergame-item-meta {
+  font-size: 24rpx;
+}
+
+// ---------- 大舞台 / 评论 ----------
+
+// 动态列表次要文案（相对时间、评论行、点赞列表）
+// 覆盖：src/pages/bigStage/bigStateIndex.vue、dawutai_xiangqing.vue
+.text-feed-secondary {
+  font-size: 26rpx;
+}
+
+// 评论/打赏操作菜单项文案
+// 覆盖：src/pages/me/components/ActionMenu.vue、ActionMenu_dashang.vue（及 bigStage 下同名文件）
+.text-action-menu-item {
+  font-size: 24rpx;
+}
+
+// 大舞台个人主页昵称
+// 覆盖：src/pages/bigStage/bigStateIndex.vue、homepage.vue
+.text-profile-nickname {
+  font-size: 36rpx;
+}
+
+// 个性签名占位文案
+// 覆盖：src/pages/bigStage/bigStateIndex.vue、dawutai_gerenxinxi.vue、homepage.vue
+.text-signature-placeholder {
+  font-size: 22rpx;
+}
+
+// ---------- 赠送扶持计划 ----------
+
+// 小节标题："扶持赠送名额"/"扶持用户"
+// 覆盖：src/pages/me/support.vue
+.text-support-section-title {
+  font-size: 32rpx;
+}
+
+// 赠送确认弹窗正文
+// 覆盖：src/pages/me/support.vue
+.text-support-popup-body {
+  font-size: 30rpx;
+}
+
+// 赠送确认弹窗底部提示与按钮
+// 覆盖：src/pages/me/support.vue
+.text-support-popup-action {
+  font-size: 26rpx;
+}
+
+// 下级用户表格单元格（UID/注册时间/赠送状态）
+// 覆盖：src/pages/me/support.vue
+.text-support-table-cell {
+  font-size: 28rpx;
+}
